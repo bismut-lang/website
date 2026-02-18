@@ -1,5 +1,20 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import CodeCard from './CodeCard.vue'
+
+const version = ref('v0.1.0')
+
+onMounted(async () => {
+  try {
+    const res = await fetch('https://api.github.com/repos/bismut-lang/bismut/releases/latest')
+    if (res.ok) {
+      const data = await res.json()
+      if (data.tag_name) version.value = data.tag_name
+    }
+  } catch {
+    // keep fallback version
+  }
+})
 </script>
 
 <template>
@@ -14,7 +29,7 @@ import CodeCard from './CodeCard.vue'
       <!-- Text -->
       <div class="text-center lg:text-left">
         <div class="inline-block px-4 py-1.5 bg-surface border border-edge-light rounded-full text-xs font-semibold text-accent-light tracking-wide mb-6">
-          v0.1.0 — Self-Hosted &amp; Bootstrapped
+          {{ version }} — Self-Hosted &amp; Bootstrapped
         </div>
 
         <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-tight tracking-tight">
