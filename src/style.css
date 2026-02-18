@@ -1,0 +1,138 @@
+/* ============================================================
+   Bismut Website — Tailwind v4 Theme
+   Edit colors here to restyle the entire site.
+   ============================================================ */
+
+@import "tailwindcss";
+
+@theme {
+  /* ---- Background (warm dark) ---- */
+  --color-base: #121110;
+  --color-base-secondary: #181614;
+  --color-card: #1e1c18;
+  --color-card-hover: #272420;
+  --color-surface: #2a2720;
+  --color-code: #14120f;
+
+  /* ---- Borders ---- */
+  --color-edge: #2e2b24;
+  --color-edge-light: #3d3930;
+  --color-code-edge: #211f1a;
+
+  /* ---- Text (warm) ---- */
+  --color-body: #ede8e0;
+  --color-subtle: #a89e90;
+  --color-muted: #7a7368;
+
+  /* ---- Accent (amber/gold — from mascot) ---- */
+  --color-accent: #c8963e;
+  --color-accent-light: #e0b86c;
+  --color-accent-dark: #a67a2e;
+  --color-accent-glow: rgba(200, 150, 62, 0.25);
+
+  /* ---- Secondary (warm cream — from mascot highlights) ---- */
+  --color-teal: #e0c88c;
+  --color-teal-glow: rgba(224, 200, 140, 0.15);
+
+  /* ---- Semantic ---- */
+  --color-warn: #f0c860;
+  --color-danger: #e06050;
+  --color-orange: #d08048;
+
+  /* ---- Syntax Highlighting ---- */
+  --color-syn-keyword: #e0a86c;
+  --color-syn-fn: #7eb8c4;
+  --color-syn-type: #f4d98c;
+  --color-syn-string: #b8d48a;
+  --color-syn-number: #e89060;
+  --color-syn-comment: #6b6358;
+
+  /* ---- Fonts ---- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* ---- Radii ---- */
+  --radius-card: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+}
+
+/* ---- Global ---- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-edge-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ---- Syntax highlight spans (legacy, kept for terminal output) ---- */
+.prompt { color: var(--color-teal); }
+.output { color: var(--color-subtle); }
+
+/* ---- highlight.js theme — uses Tailwind theme tokens ---- */
+.hljs {
+  color: var(--color-body);
+  background: transparent;
+}
+.hljs-keyword       { color: var(--color-syn-keyword); }
+.hljs-title.function_,
+.hljs-title.function_.invoke__ { color: var(--color-syn-fn); }
+.hljs-title.class_   { color: var(--color-syn-type); font-weight: 600; }
+.hljs-type,
+.hljs-built_in       { color: var(--color-syn-type); }
+.hljs-string         { color: var(--color-syn-string); }
+.hljs-number         { color: var(--color-syn-number); }
+.hljs-literal        { color: var(--color-syn-number); }
+.hljs-comment        { color: var(--color-syn-comment); font-style: italic; }
+.hljs-meta           { color: var(--color-accent-light); }
+.hljs-subst          { color: var(--color-teal); font-weight: 600; }
+.hljs-variable.language_ { color: var(--color-syn-keyword); font-style: italic; }
+
+/* ---- Gradient text utility ---- */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent-light), var(--color-teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Animations ---- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-item.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
